@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #28292d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Calculator panel */
+.calculator {
+  background: rgb(200, 135, 135);
+  padding: 20px;
+  border-radius: 12px;
+  width: 280px;
+  /* box-shadow: 0 10px 40px rgba(0,0,0,0.5); */
+}
+
+/* Small expression line above the display e.g. "5 + 3 =" */
+.expression {
+  color: rgba(255, 255, 255, 0.6);
+  text-align: right;
+  font-size: 0.8rem;
+  min-height: 20px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Main number display */
+.display {
+  background: #111827;
+  color: white;
+  padding: 15px;
+  text-align: right;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+  border-radius: 8px;
+  min-height: 58px;
+  overflow: hidden;
+  /* text-overflow: ellipsis; */
+  /* white-space: nowrap; */
+  /* transition: opacity 0.1s ease, transform 0.1s ease; */
+}
+
+/* Error state */
+.display.error {
+  color: #ff6b6b;
+  font-size: 1rem;
+}
+
+/* Button grid: 4 equal columns */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+/* Base style for all buttons */
+button {
+  padding: 15px;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background: #fff3f3;
+  color: #1a1a1a;
+  font-family: Arial, sans-serif;
+  font-weight: 500;
+  /* transition: background 0.1s, transform 0.08s; */
+}
+button:hover  { background: #ffe0e0; }
+button:active { background: #ffb3b3; transform: scale(0.95); }
+
+/* Operator buttons  + - * / */
+/* .btn-operator {
+  background: #c0392b;
+  color: white;
+  font-size: 1.2rem;
+}
+.btn-operator:hover  { background: #a93226; }
+.btn-operator:active { background: #922b21; } */
+
+/* AC / C button */
+#btn-clear {
+  background: #7f1d1d;
+  color: white;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+#btn-clear:hover { background: #6b1515; }
+
+/* DEL button */
+[data-delete] {
+  background: #9b2335;
+  color: white;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+[data-delete]:hover { background: #7d1c2b; }
+
+/* % and . buttons */
+.btn-special,
+[data-decimal] {
+  background: #d4a0a0;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+.btn-special:hover,
+[data-decimal]:hover { background: #c08080; }
+
+/* 0 button — spans 2 columns */
+.btn-zero {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 20px;
+}
+
+/* = button — full width across all 4 columns */
+.btn-equals {
+  grid-column: span 4;
+  background: #7f1d1d;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 15px;
+}
+/* .btn-equals:hover  { background: #6b1515; }
+.btn-equals:active { background: #5a1010; transform: scale(0.99); } */
